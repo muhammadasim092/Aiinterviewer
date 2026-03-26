@@ -1,0 +1,19 @@
+{
+  "Technical": [
+    "Tell me about your programming experience",
+    "What languages do you know?",
+    "Explain machine learning",
+    "What is Python used for?"
+  ],
+  "HR": [
+    "Tell me about yourself",
+    "Why do you want this job?",
+    "What are your strengths?",
+    "What are your weaknesses?"
+  ],
+  "Management": [
+    "How do you manage teams?",
+    "Leadership experience?",
+    "How do you handle conflict?"
+  ]
+}
