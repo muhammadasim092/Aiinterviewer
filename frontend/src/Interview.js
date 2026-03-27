@@ -104,17 +104,32 @@ function Interview() {
             </div>
           )}
 
-          {/* Answer textarea */}
-          <textarea
-            value={answer}
-            onChange={(e) => {
-              setAnswer(e.target.value);
-              setSelectedChip(null); // deselect chip when typing manually
-            }}
-            rows={3}
-            placeholder="Type your answer or pick a quick reply above…"
-            style={styles.textarea}
-          />
+          {/* Answer textarea — locked when a chip is selected */}
+          <div style={{ position: "relative" }}>
+            <textarea
+              value={answer}
+              onChange={(e) => {
+                setAnswer(e.target.value);
+              }}
+              readOnly={!!selectedChip}          // 🔒 locked if chip chosen
+              rows={3}
+              placeholder="Type your answer or pick a quick reply above…"
+              style={{
+                ...styles.textarea,
+                ...(selectedChip ? styles.textareaLocked : {}),
+              }}
+            />
+            {/* Clear button — only shown when a chip is selected */}
+            {selectedChip && (
+              <button
+                onClick={() => { setAnswer(""); setSelectedChip(null); }}
+                style={styles.clearBtn}
+                title="Clear selection"
+              >
+                ✕ Clear
+              </button>
+            )}
+          </div>
 
           <button
             onClick={nextQuestion}
@@ -263,6 +278,25 @@ const styles = {
     color: "#111827",
     lineHeight: "1.5",
     background: "#f9fafb",
+  },
+  textareaLocked: {
+    background: "#f0fdf4",
+    color: "#065f46",
+    border: "1.5px solid #075E54",
+    cursor: "not-allowed",
+  },
+  clearBtn: {
+    position: "absolute",
+    top: "8px",
+    right: "8px",
+    padding: "4px 10px",
+    borderRadius: "12px",
+    border: "1px solid #dc2626",
+    background: "#fff",
+    color: "#dc2626",
+    fontSize: "11px",
+    fontWeight: "600",
+    cursor: "pointer",
   },
   historyItem: {
     borderLeft: "3px solid #075E54",
